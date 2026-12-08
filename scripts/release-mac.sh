@@ -12,6 +12,15 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 version=$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"/\1/p' project.yml)
 repo=https://github.com/Int314/nokori-ai
+scripts/check-rules.sh --release
+# Sparkle offers an update only when CURRENT_PROJECT_VERSION is above the one in the latest release's appcast.
+build=$(sed -n 's/^ *CURRENT_PROJECT_VERSION: *//p' project.yml)
+shipped=$(curl -fsSL "$repo/releases/latest/download/appcast.xml" | sed -n 's#.*<sparkle:version>\(.*\)</sparkle:version>.*#\1#p' | head -1) ||
+  { echo "Could not read the latest release's appcast.xml." >&2; exit 1; }
+if [[ -n $shipped ]] && ((build <= shipped)); then
+  echo "Raise CURRENT_PROJECT_VERSION in project.yml above $shipped (now $build): Sparkle compares it, so no one would get this release." >&2
+  exit 1
+fi
 out=tmp/release
 upload="$out/upload"
 rm -rf "$out" && mkdir -p "$upload"

@@ -7,6 +7,7 @@
 set -euo pipefail
 : "${ASC_KEY_ID:?Set ASC_KEY_ID}" "${ASC_ISSUER_ID:?Set ASC_ISSUER_ID}"
 cd "$(dirname "$0")/.."
+scripts/check-rules.sh --release
 out=tmp/release-ios
 rm -rf "$out" && mkdir -p "$out"
 xcodegen generate >/dev/null
