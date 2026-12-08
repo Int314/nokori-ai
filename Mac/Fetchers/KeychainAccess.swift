@@ -4,8 +4,9 @@ import Security
 enum KeychainAccess {
     private static let lock = NSLock()
 
-    // Legacy keychains can ignore the query's no-UI flag. Share the process-wide gate
-    // between CLI credentials and Claude app cookies, and restore it after each read.
+    // Legacy keychains, where other apps' items live, ignore the query's no-UI flag and wait on the permission dialog.
+    // The deprecated SecKeychainSetUserInteractionAllowed is the only gate that works, so its warning is accepted.
+    // Share it between CLI credentials and Claude app cookies, and restore it after each read.
     static func perform<T>(allowsUI: Bool, _ operation: () throws -> T) rethrows -> T? {
         lock.lock()
         defer { lock.unlock() }
