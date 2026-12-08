@@ -1,6 +1,6 @@
 # Nokori AI
 
-Claude Code と Codex のサブスク使用量を Mac のメニューバーと iPhone のウィジェットで見る OSS アプリ。仕様や画面を変えるときは `docs/SPEC.md` とそこから辿るモックが正。
+Claude Code と Codex のサブスク使用量を Mac のメニューバーと iPhone のウィジェットで見る OSS アプリ。仕様や画面を変えるときは、理由と制約を `docs/SPEC.md`、見た目をそこから辿るモックで確かめる。
 
 - テストは `scripts/test.sh`（Xcode のプロジェクトの作り直し、`swift test`、Mac のテスト、`scripts/check-rules.sh`）
 - 応答の解釈とロジックは `Packages/UsageCore` に置く。Mac の `Fetchers/` はキーチェーン・HTTP・プロセスの入出力だけ
